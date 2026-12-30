@@ -300,7 +300,11 @@ def compute_investor_cohorts(tx: pd.DataFrame, master: pd.DataFrame) -> pd.DataF
         inflows = grp[grp["transaction_type"].isin(["SIP", "Lumpsum"])]
         redemptions = grp[grp["transaction_type"] == "Redemption"]
         pref_scheme = grp.groupby("scheme_name")["amount_inr"].sum().idxmax()
-        pref_count_scheme = grp["scheme_name"].value_counts().idxmax()
+        # Most frequent scheme; ties are broken by total value so the result is deterministic
+        pref_count_scheme = (
+            grp.groupby("scheme_name")["amount_inr"].agg(["size", "sum"])
+            .sort_values(["size", "sum"], ascending=False).index[0]
+        )
         rows.append(
             {
                 "cohort_year": int(yr),

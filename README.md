@@ -36,6 +36,7 @@ Mutual fund Analytics/
 │   └── 05_advanced_analytics.ipynb   # Executed VaR/CVaR, Rolling Sharpe, Cohorts, HHI, Recs
 │
 ├── Dashboard/
+│   ├── bluestock_mf.pbix             # Interactive report: 4 pages + drill-through, 10 slicers
 │   ├── powerbi_data/                 # 17 Power BI-ready CSV tables (star schema + analytics)
 │   ├── bluestock_theme.json          # Corporate Bluestock Power BI theme
 │   ├── bluestock_logo.png            # Header logo asset
@@ -43,8 +44,11 @@ Mutual fund Analytics/
 │
 └── Reports/
     ├── charts/                       # 25 high-resolution PNG analytical charts
-    ├── Final_Report.pdf              # 20-section publication-grade capstone report
-    └── Presentation.pptx             # 14-slide widescreen executive presentation deck
+    ├── Dashboard.pdf                 # Power BI export (4 pages)
+    ├── Page_1..4_*.png               # Dashboard page images
+    ├── Final_Report.pdf              # 20-section capstone report (15 pages)
+    ├── Presentation.pptx             # 16-slide presentation
+    └── Final_Audit.md                # Requirement-by-requirement audit
 ```
 
 ## Quick Start
@@ -76,4 +80,5 @@ python scripts/recommender.py
 - **No silent deletion:** 3 liquid funds in `07_scheme_performance.csv` with extreme source Sharpe (>3.0) / Sortino (>4.0) ratios are retained and flagged; true risk-adjusted ratios are recomputed from daily NAVs.
 - **Unit clarity:** Industry-level AUM is reported in **lakh crore INR** (`₹62.74 L Cr` top-10 AMC pool as of Dec 2025; stated industry benchmark `₹81 L Cr`). Scheme-level AUM and monthly inflows are in **crore INR** (`₹31,002 Cr` peak monthly SIP in Dec 2025).
 - **Live MFAPI note:** 5 of 6 prompt-specified AMFI codes resolve to different scheme names on `api.mfapi.in` (only `118632` matches Nippon India Large Cap Direct Growth); `live_nav_120503.csv` contains 1 historical non-positive NAV entry (2013-04-07). Both are documented verbatim without altering historical data.
-- **Power BI `.pbix`:** Microsoft Power BI Desktop `2.145.1602.0` is required to save a valid binary `.pbix` file. Follow [Dashboard/POWER_BI_BUILD_GUIDE.md](Dashboard/POWER_BI_BUILD_GUIDE.md) using the prepared CSVs, theme, logo, and DAX measures. No placeholder `.pbix` was fabricated.
+- **Power BI:** `Dashboard/bluestock_mf.pbix` was built in Power BI Desktop `2.145.1602.0` and holds its own copy of the data. To refresh it on another computer, change the CSV folder path under *Transform data > Data source settings*.
+- **Data realism:** The supplied NAV and index files behave like simulated series. The Regular and Direct plans of SBI Bluechip have a daily return correlation of -0.007 (expected: close to 1), and NIFTY 50 and NIFTY 100 correlate at -0.05. The formulas are correct for this data, but alpha, beta, tracking error and the rankings are not evidence about the real funds.

@@ -5,7 +5,7 @@ Theme file: `Dashboard/bluestock_theme.json`
 Logo file: `Dashboard/bluestock_logo.png`  
 Prepared source tables: `Dashboard/powerbi_data/*.csv` (generated from `Data/db/bluestock_mf.db`)
 
-> **Why `.pbix` is built in Power BI Desktop GUI:** A `.pbix` archive stores a compressed binary Analysis Services (`DataModel`) payload generated exclusively by Microsoft Power BI Desktop. Per project integrity rules, no empty or placeholder `.pbix` file has been fabricated. Power BI Desktop `2.145.1602.0` is installed on this machine (`C:\Program Files\Microsoft Power BI Desktop\bin\PBIDesktop.exe`).
+> **Status:** built. The finished report is `Dashboard/bluestock_mf.pbix`. This guide records how the model, measures and pages are set up, in case the report has to be rebuilt.
 
 ---
 
@@ -138,4 +138,4 @@ Every page includes the **Bluestock logo** (`Dashboard/bluestock_logo.png`) in t
 ## Step 5: Export Deliverables
 1. Save as **`Dashboard/bluestock_mf.pbix`**.
 2. Export **File → Export → Export to PDF** → save as **`Reports/Dashboard.pdf`**.
-3. Capture PNG screenshots of Pages 1–4 and save under **`Reports/`** (`Dashboard_Page1_Industry_Overview.png`, `Dashboard_Page2_Fund_Performance.png`, `Dashboard_Page3_Investor_Analytics.png`, `Dashboard_Page4_SIP_Market_Trends.png`).
+3. Capture PNG screenshots of Pages 1–4 and save under **`Reports/`** (`Page_1_Industry_Overview.png`, `Page_2_Fund_Performance.png`, `Page_3_Investor_Analytics.png`, `Page_4_SIP_Market_Trends.png`).
