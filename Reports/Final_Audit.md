@@ -1,6 +1,6 @@
 # Final Project Audit
 
-Bluestock Fintech, Capstone Project I: Mutual Fund Analytics. Audited 30 December 2026.
+Bluestock Fintech, Capstone Project I: Mutual Fund Analytics. Audited 30 December 2026. Updated the same day after the official logo was added.
 
 | Task | Status | Verification | File location |
 |---|---|---|---|
@@ -13,15 +13,38 @@ Bluestock Fintech, Capstone Project I: Mutual Fund Analytics. Audited 30 Decembe
 | Performance analytics | COMPLETED AND VERIFIED | CAGR, Sharpe, Sortino, beta, drawdown, tracking error and score recomputed separately for all 40 funds; differences are rounding only | `Notebook/04_performance_analytics.ipynb`, `Data/Processed/fund_scorecard.csv`, `alpha_beta.csv` |
 | Advanced analytics | COMPLETED AND VERIFIED | VaR and CVaR recomputed separately; cohort, continuity and HHI outputs reproduce; 5 insights in Markdown | `Notebook/05_advanced_analytics.ipynb`, `Data/Processed/var_cvar_report.csv` |
 | Fund recommender | COMPLETED AND VERIFIED | Returns three funds each for Low, Moderate and High, with disclaimer | `scripts/recommender.py` |
-| Power BI dashboard | COMPLETED AND VERIFIED | Saved file reopened; 14 tables, 15 active relationships, 10 slicers and drill-through tested; PDF and 4 page images exported | `Dashboard/bluestock_mf.pbix`, `Reports/Dashboard.pdf`, `Reports/Page_*.png` |
-| Final PDF report | COMPLETED AND VERIFIED | 20 sections, 15 pages, dashboard screenshots included | `Reports/Final_Report.pdf` |
-| Presentation | COMPLETED AND VERIFIED | 16 slides, all rendered and checked | `Reports/Presentation.pptx` |
+| Power BI dashboard | COMPLETED AND VERIFIED | 14 tables, 15 active relationships. Logo on all four pages. All 10 slicers, cross-filtering on all four pages and drill-through tested in the final saved file (see Logo update). PDF and 4 page images exported again | `Dashboard/bluestock_mf.pbix`, `Reports/Dashboard.pdf`, `Reports/Page_*.png` |
+| Final PDF report | COMPLETED AND VERIFIED | 20 sections, 15 pages; the four dashboard screenshots show the logo. Only pages 13 and 14 changed in the logo update | `Reports/Final_Report.pdf` |
+| Presentation | COMPLETED AND VERIFIED | 16 slides; the four dashboard screenshots show the logo. Only slides 13 to 15 changed in the logo update. Every slide rendered in LibreOffice. PowerPoint loads all 16 slides with no repair warning; a sign-in prompt there prevented paging through them | `Reports/Presentation.pptx` |
 | ETL pipeline | COMPLETED AND VERIFIED | Run twice in a row with the same row counts, so no duplicate loading; keeps going if MFAPI cannot be reached | `scripts/etl_pipeline.py` |
-| GitHub repository | INCOMPLETE | Work is committed locally; `*.db` is ignored and has never been committed. The commits still have to be pushed | branch `main` |
+| GitHub repository | INCOMPLETE | All work, including the logo update, is committed on `main`. Not yet pushed when this audit was written. `*.db` is ignored and has never been committed | branch `main` |
 
 ## Next action
 
 GitHub: run `git push origin main` from the project folder.
+
+## Logo update, 30 December 2026
+
+The official Bluestock logo is in the header of all four dashboard pages: Industry Overview, Fund Performance, Investor Analytics, and SIP and Market Trends. The hidden drill-through page, Fund NAV Detail, has no logo.
+
+**Source:** captured from the header of https://bluestock.in/ and saved as `Dashboard/bluestock_logo.png`. It was not redrawn and its proportions were kept. An earlier logo file in this project was generated in Matplotlib and was not official, so it was not reused.
+
+**Files updated:** `Dashboard/bluestock_mf.pbix`, `Reports/Dashboard.pdf`, `Reports/Page_1_Industry_Overview.png`, `Reports/Page_2_Fund_Performance.png`, `Reports/Page_3_Investor_Analytics.png`, `Reports/Page_4_SIP_Market_Trends.png`, `Reports/Final_Report.pdf`, `Reports/Presentation.pptx` and this audit.
+
+| Check after the logo update | Result |
+|---|---|
+| Logo on all four pages of the saved PBIX | Verified |
+| PBIX saved, closed and reopened | Verified, no errors |
+| Page layout compared with the previous version | Verified: one image added per page, no other visible change, data model the same size |
+| Dashboard PDF and four page images compared with the previous exports | Verified: only the logo area differs |
+| Industry Overview slicers: Year, Fund House | Retested, values match the CSVs |
+| Fund Performance slicers: Fund House, Category, Plan | Retested, values match the CSVs |
+| Investor Analytics slicers: State, Age Group, City Tier | Retested, values match the CSVs |
+| SIP and Market Trends slicers: Year, Fund Category | Retested, values match the CSVs |
+| Cross-filtering, one click on each of the four pages | Tested, works |
+| Drill-through from the scorecard to Fund NAV Detail | Retested with one fund, works |
+
+Each slicer was tested with one value, not with every value or combination.
 
 ## Corrections made during the audit
 
@@ -34,7 +57,7 @@ GitHub: run `git push origin main` from the project folder.
 
 ## Known limits
 
-- **No Bluestock logo.** The brief asks for one on the dashboard. The project owner chose to leave it out.
+- **Permission to use the logo is not confirmed.** The bluestock.in footer claims copyright and a registered trademark. The home page and terms page, checked on 30 December 2026, do not say whether others may use the logo. The project owner chose to go ahead without waiting for permission. Replace or remove the logo if Bluestock asks.
 - **The supplied NAV and index data looks simulated.** The Regular and Direct plans of SBI Bluechip correlate at -0.007, and NIFTY 50 and NIFTY 100 at -0.05. The formulas are verified, but the fund rankings do not describe the real funds.
 - **Five of the six AMFI codes in the brief return a different scheme from MFAPI.** For example, 125497 returns SBI Small Cap, not HDFC Top 100. These files are not used in any metric.
 - **Five-year CAGR is blank.** The history covers 1,150 business days; 1,260 are needed.
