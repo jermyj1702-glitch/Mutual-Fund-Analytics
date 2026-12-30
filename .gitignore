@@ -2,5 +2,12 @@
 venv/
 __pycache__/
 *.pyc
+*.pyo
 .env
 .ipynb_checkpoints/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+.DS_Store
+Thumbs.db
