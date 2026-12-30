@@ -2,7 +2,6 @@
 **Bluestock Fintech – Capstone Project I: Mutual Fund Analytics**  
 Target file: `Dashboard/bluestock_mf.pbix`  
 Theme file: `Dashboard/bluestock_theme.json`  
-Logo file: `Dashboard/bluestock_logo.png`  
 Prepared source tables: `Dashboard/powerbi_data/*.csv` (generated from `Data/db/bluestock_mf.db`)
 
 > **Status:** built. The finished report is `Dashboard/bluestock_mf.pbix`. This guide records how the model, measures and pages are set up, in case the report has to be rebuilt.
@@ -94,7 +93,7 @@ Avg Composite Score = AVERAGE(fund_scorecard[composite_score])
 
 ## Step 4: Four Required Dashboard Pages + Drill-Through Page
 
-Every page includes the **Bluestock logo** (`Dashboard/bluestock_logo.png`) in the top-left header and **at least 2 functional slicers**.
+Every page has a title header and **at least 2 functional slicers**.
 
 ### Page 1: Industry Overview
 - **KPI Cards (4):**

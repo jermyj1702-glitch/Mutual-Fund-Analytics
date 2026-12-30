@@ -34,6 +34,7 @@ GitHub: run `git push origin main` from the project folder.
 
 ## Known limits
 
+- **No Bluestock logo.** The brief asks for one on the dashboard. The project owner chose to leave it out.
 - **The supplied NAV and index data looks simulated.** The Regular and Direct plans of SBI Bluechip correlate at -0.007, and NIFTY 50 and NIFTY 100 at -0.05. The formulas are verified, but the fund rankings do not describe the real funds.
 - **Five of the six AMFI codes in the brief return a different scheme from MFAPI.** For example, 125497 returns SBI Small Cap, not HDFC Top 100. These files are not used in any metric.
 - **Five-year CAGR is blank.** The history covers 1,150 business days; 1,260 are needed.
