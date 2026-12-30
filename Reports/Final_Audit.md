@@ -17,11 +17,11 @@ Bluestock Fintech, Capstone Project I: Mutual Fund Analytics. Audited 30 Decembe
 | Final PDF report | COMPLETED AND VERIFIED | 20 sections, 15 pages; the four dashboard screenshots show the logo. Only pages 13 and 14 changed in the logo update | `Reports/Final_Report.pdf` |
 | Presentation | COMPLETED AND VERIFIED | 16 slides; the four dashboard screenshots show the logo. Only slides 13 to 15 changed in the logo update. Every slide rendered in LibreOffice. PowerPoint loads all 16 slides with no repair warning; a sign-in prompt there prevented paging through them | `Reports/Presentation.pptx` |
 | ETL pipeline | COMPLETED AND VERIFIED | Run twice in a row with the same row counts, so no duplicate loading; keeps going if MFAPI cannot be reached | `scripts/etl_pipeline.py` |
-| GitHub repository | INCOMPLETE | All work, including the logo update, is committed on `main`. Not yet pushed when this audit was written. `*.db` is ignored and has never been committed | branch `main` |
+| GitHub repository | COMPLETED AND VERIFIED | All work, including the logo update, is pushed to `main`. A fresh clone was downloaded and its dashboard, report and presentation match the local files. `*.db` is ignored and has never been committed | branch `main` |
 
 ## Next action
 
-GitHub: run `git push origin main` from the project folder.
+None. All required tasks are complete. See Known limits for open points.
 
 ## Logo update, 30 December 2026
 
