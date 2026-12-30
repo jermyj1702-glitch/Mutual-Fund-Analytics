@@ -11,7 +11,7 @@ Prepared source tables: `Dashboard/powerbi_data/*.csv` (generated from `Data/db/
 ## Step 1: Import Theme & Connect Data Sources
 1. Open **Power BI Desktop**.
 2. Go to **View → Themes → Browse for themes** and select `Dashboard/bluestock_theme.json`.
-3. Go to **Home → Get Data → Folder** (or **Text/CSV**), select `Dashboard/powerbi_data/`, and load these **10 clean star-schema tables** (8 core + 2 analytical enrichments):
+3. Go to **Home → Get Data → Folder** (or **Text/CSV**), select `Dashboard/powerbi_data/`, and load these **14 tables**:
    - `dim_fund` (40 rows)
    - `dim_date` (1,610 rows)
    - `fact_nav` (46,000 rows)
@@ -22,13 +22,18 @@ Prepared source tables: `Dashboard/powerbi_data/*.csv` (generated from `Data/db/
    - `fact_category_inflows` (144 rows)
    - `fact_folio_count` (21 rows)
    - `fact_benchmarks` (8,050 rows)
-   - *(Optional enrichment)* `fund_scorecard` (40 rows), `alpha_beta` (40 rows), `var_cvar_report` (40 rows), `sector_hhi` (34 rows)
+   - `fact_holdings` (322 rows)
+   - `fund_scorecard` (40 rows)
+   - `var_cvar_report` (40 rows)
+   - `sector_hhi` (34 rows)
+
+   `alpha_beta`, `investor_cohorts` and `sip_continuity` are also in the folder but are not loaded in the report.
 4. *(Alternative SQLite connector)* Install the SQLite ODBC driver (64-bit) and connect via **Get Data → ODBC** pointing to `Data/db/bluestock_mf.db`.
 
 ---
 
 ## Step 2: Star-Schema Model Relationships
-In **Model View**, create the following **1-to-Many (Single direction)** relationships:
+In **Model View**, create these **15 active relationships**. Many:1 relationships filter in a single direction; the four 1:1 relationships filter in both directions.
 
 | From Table (Many) | Column | To Table (One) | Column | Cardinality |
 |---|---|---|---|---|
@@ -38,6 +43,10 @@ In **Model View**, create the following **1-to-Many (Single direction)** relatio
 | `fact_transactions` | `transaction_date` | `dim_date` | `date` | Many:1 |
 | `fact_performance` | `amfi_code` | `dim_fund` | `amfi_code` | 1:1 |
 | `fund_scorecard` | `amfi_code` | `dim_fund` | `amfi_code` | 1:1 |
+| `var_cvar_report` | `amfi_code` | `dim_fund` | `amfi_code` | 1:1 |
+| `sector_hhi` | `amfi_code` | `dim_fund` | `amfi_code` | 1:1 |
+| `fact_holdings` | `amfi_code` | `dim_fund` | `amfi_code` | Many:1 |
+| `fact_holdings` | `portfolio_date` | `dim_date` | `date` | Many:1 |
 | `fact_aum` | `date` | `dim_date` | `date` | Many:1 |
 | `fact_sip_inflows` | `date` | `dim_date` | `date` | Many:1 |
 | `fact_category_inflows` | `date` | `dim_date` | `date` | Many:1 |
@@ -67,8 +76,8 @@ RETURN CALCULATE(SUM(fact_folio_count[total_folios_crore]), fact_folio_count[dat
 Tracked Schemes = DISTINCTCOUNT(dim_fund[amfi_code])
 
 -- Industry benchmark disclosure cards (stated AMFI project benchmarks)
-Benchmark Industry AUM Label = "₹81 L Cr (Benchmark) | Top-10 Pool: ₹" & FORMAT([Top10 AMC AUM (L Cr)], "0.00") & " L Cr"
-Benchmark Schemes Label = "1,908 (Industry Benchmark) | 40 Tracked"
+Benchmark Industry AUM = "₹81.0 L Cr"
+Benchmark Total Schemes = "1,908"
 
 -- Investor Analytics
 Total Tx Value (Cr) = SUM(fact_transactions[amount_inr]) / 10000000
@@ -93,7 +102,7 @@ Avg Composite Score = AVERAGE(fund_scorecard[composite_score])
 
 ## Step 4: Four Required Dashboard Pages + Drill-Through Page
 
-Every page has a title header and **at least 2 functional slicers**.
+Every page has a title header with the Bluestock logo (`Dashboard/bluestock_logo.png`) on the right, and **at least 2 functional slicers**. The hidden drill-through page has no logo.
 
 ### Page 1: Industry Overview
 - **KPI Cards (4):**

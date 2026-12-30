@@ -1,0 +1,8 @@
+# Store text files with LF so line endings never show as changes
+* text=auto
+
+*.pbix binary
+*.pbit binary
+*.pdf binary
+*.pptx binary
+*.png binary

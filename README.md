@@ -39,6 +39,7 @@ Mutual fund Analytics/
 │   ├── bluestock_mf.pbix             # Interactive report: 4 pages + drill-through, 10 slicers
 │   ├── powerbi_data/                 # 17 Power BI-ready CSV tables (star schema + analytics)
 │   ├── bluestock_theme.json          # Corporate Bluestock Power BI theme
+│   ├── bluestock_logo.png            # Logo from bluestock.in (permission not confirmed)
 │   └── POWER_BI_BUILD_GUIDE.md       # Exact model, DAX, 4-page layout & export guide
 │
 └── Reports/
